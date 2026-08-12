@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f3ec">
+<title>Happy Birthday, Bandru 🍂</title>
+<!-- Google Fonts for rich, elegant typography -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  
+  body {
+    margin: 0;
+    background: #f7f3ec; /* Warm cream/beige background */
+    color: #3e2d1e; /* Deep brown text color */
+    font-family: 'Playfair Display', Georgia, serif;
+    overflow-x: hidden;
+  }
+  
+  /* Intro Surprise Reveal Screen */
+  #intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    background: radial-gradient(circle at 50% 40%, rgba(197, 168, 128, 0.12), transparent 45%),
+                linear-gradient(135deg, #231b15, #120d0a 80%);
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  
+  #intro.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  
+  .intro-inner {
+    max-width: 520px;
+    animation: fadeIn 1.2s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .tiny {
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 500;
+    color: #c5a273;
+  }
+  
+  .intro-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(48px, 12vw, 88px);
+    margin: 20px 0 10px;
+    color: #f7dfb4;
+    letter-spacing: 0.05em;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+  
+  .intro-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: #ebdcb9;
+    margin-bottom: 35px;
+    line-height: 1.6;
+  }
+  
+  .open-btn {
+    font-family: 'Montserrat', sans-serif;
+    border: 1px solid rgba(247, 223, 180, 0.4);
+    background: rgba(247, 223, 180, 0.06);
+    color: #f7dfb4;
+    padding: 16px 32px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  }
+  
+  .open-btn:hover {
+    transform: translateY(-2px);
+    background: rgba(247, 223, 180, 0.15);
+    border-color: rgba(247, 223, 180, 0.7);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* Page Layout */
+  #page {
+    min-height: 100vh;
+  }
+  
+  /* Hero / First Screen */
+  .hero {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-image: url("images/photo1.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+  }
+  
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(20, 15, 10, 0.38), rgba(20, 15, 10, 0.62));
+    z-index: 1;
+  }
+  
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    color: #fdfaf3;
+    padding: 0 24px;
+    max-width: 800px;
+  }
+  
+  .hero-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(12px, 3vw, 15px);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #e6c78d;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(52px, 12vw, 108px);
+    font-weight: 600;
+    color: #fbdca2;
+    margin: 0 0 18px 0;
+    letter-spacing: 0.06em;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  }
+  
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 4vw, 25px);
+    font-style: italic;
+    line-height: 1.6;
+    color: #fdfaf3;
+    margin-bottom: 60px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+  
+  .scroll-indicator {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #e6c78d;
+    display: inline-block;
+  }
+  
+  .scroll-indicator .arrow {
+    display: block;
+    font-size: 20px;
+    margin-top: 8px;
+    animation: bob 1.8s infinite ease-in-out;
+  }
+  
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+  
+  /* Main Content Section (After Scroll) */
+  .main-layout {
+    position: relative;
+    z-index: 2;
+    background: #f7f3ec;
+    padding: 80px 0;
+  }
+  
+  .content-wrapper {
+    display: flex;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+    gap: 48px;
+    justify-content: center;
+    align-items: flex-start; /* crucial for sticky behavior */
+  }
+  
+  /* Side Photo Columns (Sticky on Desktop) */
+  .side-col {
+    flex: 0 0 220px;
+    width: 220px;
+    position: sticky;
+    top: 50vh;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+  }
+  
+  .photo-card {
+    width: 220px;
+    height: 340px;
+    position: relative;
+    background: #fffdf8; /* warm white card background */
+    border: 1px solid rgba(139, 115, 85, 0.22);
+    box-shadow: 0 15px 35px rgba(62, 45, 30, 0.12);
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 12px;
+  }
+  
+  .photo-card img {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: calc(100% - 24px);
+    height: calc(100% - 24px);
+    object-fit: contain;
+    border-radius: 8px;
+    opacity: 0;
+    transition: opacity 1000ms ease-in-out;
+    pointer-events: none;
+  }
+  
+  .photo-card img.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  
+  /* Central Message Column */
+  .message-col {
+    flex: 1;
+    max-width: 660px;
+    z-index: 5;
+  }
+  
+  .letter {
+    background: #fdfbf7; /* elegant warm cream paper card */
+    border: 1px solid rgba(197, 168, 128, 0.28);
+    box-shadow: 0 20px 50px rgba(62, 45, 30, 0.08);
+    border-radius: 24px;
+    padding: clamp(24px, 6vw, 54px);
+  }
+  
+  .letter h2 {
+    font-family: 'Cinzel', serif;
+    color: #8b613c;
+    font-size: clamp(26px, 5vw, 36px);
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 600;
+  }
+  
+  .divider {
+    text-align: center;
+    color: #c5a273;
+    font-size: 14px;
+    letter-spacing: 0.5em;
+    margin: 30px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+  }
+  
+  .divider::before, .divider::after {
+    content: "";
+    height: 1px;
+    width: 60px;
+    background: linear-gradient(90deg, transparent, #c5a273, transparent);
+  }
+  
+  .message {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(16px, 3.5vw, 17.5px);
+    line-height: 1.95;
+    color: #3e2d1e;
+  }
+  
+  .message p {
+    margin: 0 0 22px 0;
+    text-align: justify;
+  }
+  
+  .message strong {
+    color: #8b613c;
+    font-weight: 600;
+  }
+  
+  .closing {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(18px, 4vw, 21px);
+    color: #8b613c;
+    text-align: center;
+    margin-top: 30px;
+    line-height: 1.65;
+  }
+  
+  .signature {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-align: center;
+    color: #a48e78;
+    margin-top: 22px;
+  }
+  
+  /* Falling Leaves Background */
+  .leaves {
+    position: fixed;
+    inset: 0;
+    z-index: 99; /* Below the intro reveal but above the rest */
+    pointer-events: none;
+    overflow: hidden;
+  }
+  
+  .leaf {
+    position: absolute;
+    top: -50px;
+    border-radius: 100% 0 100% 0;
+    opacity: 0.6;
+    filter: drop-shadow(0 2px 5px rgba(90, 60, 30, 0.12));
+    animation: fall linear forwards;
+  }
+  
+  @keyframes fall {
+    0% {
+      transform: translate3d(0, -60px, 0) rotate(var(--rot-start)) scale(var(--scale));
+    }
+    100% {
+      transform: translate3d(var(--drift), 105vh, 0) rotate(var(--rot-end)) scale(var(--scale));
+    }
+  }
+  
+  /* Floating Music Button */
+  .music {
+    position: fixed;
+    right: 20px;
+    top: 20px;
+    z-index: 90;
+    padding: 10px 18px;
+    border: 1px solid rgba(139, 115, 85, 0.25);
+    border-radius: 999px;
+    background: rgba(253, 250, 243, 0.85);
+    backdrop-filter: blur(10px);
+    color: #8b613c;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(62, 45, 30, 0.08);
+    transition: all 0.3s ease;
+  }
+  
+  .music:hover {
+    transform: translateY(-1px);
+    background: #fffdf8;
+    box-shadow: 0 6px 16px rgba(62, 45, 30, 0.12);
+    border-color: rgba(139, 115, 85, 0.45);
+  }
+  
+  .music.playing {
+    background: #8b613c;
+    color: #fdfaf3;
+    border-color: #8b613c;
+  }
+  
+  footer {
+    text-align: center;
+    padding: 40px 20px 60px;
+    color: #a48e78;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+  
+  /* Responsive Layout (Mobile and Tablet) */
+  @media (max-width: 900px) {
+    .content-wrapper {
+      flex-direction: column;
+      align-items: center;
+      gap: 36px;
+      padding: 0 20px;
+    }
+    
+    .side-col {
+      position: relative;
+      top: auto;
+      transform: none;
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 220px;
+      height: 340px;
+      margin: 0 auto;
+    }
+    
+    /* Extra separation for layout readability on mobile */
+    .side-col.left-side {
+      margin-bottom: 0px;
+    }
+    
+    .side-col.right-side {
+      margin-top: 0px;
+    }
+    
+    .message-col {
+      width: 100%;
+    }
+    
+    .letter {
+      padding: 30px 20px;
+    }
+    
+    .music {
+      font-size: 11px;
+      padding: 8px 14px;
+      right: 15px;
+      top: 15px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Intro Surprise Cover -->
+<div id="intro">
+  <div class="intro-inner">
+    <div class="tiny">A little something for you</div>
+    <div class="intro-title">Bandru</div>
+    <div class="intro-sub">Because a normal birthday message was obviously not enough. 🍂</div>
+    <button class="open-btn" onclick="openSurprise()">OPEN YOUR SURPRISE</button>
+  </div>
+</div>
+
+<div id="page">
+  <!-- Music Control -->
+  <button class="music" onclick="toggleMusic()" id="musicBtn">♪ Music</button>
+  
+  <!-- Autumn Leaves Container -->
+  <div class="leaves" id="leaves"></div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Happy Birthday</div>
+      <h1 class="hero-title">Bandru</h1>
+      <div class="hero-subtitle">to one of the most irreplaceable people in my life.</div>
+      <div class="scroll-indicator">
+        Scroll down
+        <span class="arrow">↓</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Layout -->
+  <section class="main-layout">
+    <div class="content-wrapper">
+      
+      <!-- Left Side Photo Slideshow (Sticky on Desktop, Top on Mobile) -->
+      <aside class="side-col left-side">
+        <div class="photo-card" id="left-slideshow">
+          <img src="images/photo3.jpeg" class="active" alt="Bandru Photo 3">
+          <img src="images/photo5.jpeg" alt="Bandru Photo 5">
+          <img src="images/photo7.jpeg" alt="Bandru Photo 7">
+          <img src="images/photo9.jpeg" alt="Bandru Photo 9">
+          <img src="images/photo11.jpeg" alt="Bandru Photo 11">
+        </div>
+      </aside>
+
+      <!-- Central Birthday Letter -->
+      <main class="message-col">
+        <article class="letter">
+          <h2>To my Bandru, ❤️</h2>
+          <div class="divider">✦</div>
+          <div class="message">
+            <p>I don’t know when our simple talks, random laughs 😂, silly arguments 😤, and countless little moments turned into some of the most unforgettable memories of my life. 🥹✨</p>
+
+            <p>You’re like a <strong>Doraemon’s pocket 🎒😂</strong> to me — somehow, whenever I need something, I know I can find it in you. And the best part is, you never really say no to me. 🫶</p>
+
+            <p>You’re not just my best friend. You’ve become a part of my life in a way I can’t really explain. ❤️ You let me fight with you as much as I want 😭😂, and somehow, no matter how many arguments we have, I still always want to make things better between us.</p>
+
+            <p>I honestly don’t know what my life would be like without having you in it. 🥺</p>
+
+            <p style="text-align: center; color: #8b613c; font-size: 1.05em; margin: 28px 0;"><strong>Do you know why? 👀</strong></p>
+
+            <p>Because when you’re not in a good mood, it affects me. When you don’t talk to me, it affects me. And even when you’re happily talking to some random person instead of me, somehow that affects me too. 😒😂 I don’t know why, but it just does. 🥲</p>
+
+            <p>You’re also the <strong>safest person 🫂</strong> to me. You’re someone I can talk to about absolutely anything without having to think twice. And somehow, whenever you’re nice to me, my entire day becomes better. ☀️</p>
+
+            <p>That’s how precious and important you are to me. ❤️</p>
+
+            <p>Thank you for choosing me. 🤍</p>
+
+            <p>Thank you for being there. 🫶</p>
+
+            <p>Thank you for staying, even through the times when I probably didn’t make it easy for you. 😭</p>
+
+            <p>And thank you for always making me feel like I matter to you. 🥹❤️</p>
+
+            <p>I know I have friends, and I’ll probably have many more people come into my life in the future. But I also know that none of them will ever be you. 🫂</p>
+
+            <p style="color: #8b613c; font-size: 1.05em; margin: 24px 0;"><strong>Because you’re not replaceable. ❤️🩹</strong></p>
+
+            <p>You have your own little place in my life that nobody else can ever take. And no matter how many people I meet, I’ll always be grateful that, out of everyone, you became my Bandru. 🥹❤️</p>
+          </div>
+
+          <div class="divider">✦</div>
+          <div class="closing">Happy Birthday, idiot! 🎂😂<br>
+            <span style="font-size: 0.9em; font-style: italic; display: block; margin-top: 12px; font-weight: normal; color: #3e2d1e; line-height: 1.7; text-transform: none;">
+              I hope you always stay the same person I know, love, annoy, fight with, and somehow can never stay mad at for too long. 😂🤦‍♀️
+            </span>
+          </div>
+          <div class="signature" style="text-transform: none; font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; font-weight: normal; color: #8b613c; letter-spacing: normal; margin-top: 24px;">
+            And honestly…<br>
+            <strong style="font-size: 20px; color: #8b613c; font-style: italic; font-family: 'Playfair Display', serif; display: block; margin-top: 8px;">Thank you for being you. ❤️🫶</strong>
+          </div>
+        </article>
+      </main>
+
+      <!-- Right Side Photo Slideshow (Sticky on Desktop, Bottom on Mobile) -->
+      <aside class="side-col right-side">
+        <div class="photo-card" id="right-slideshow">
+          <img src="images/photo2.jpeg" class="active" alt="Bandru Photo 2">
+          <img src="images/photo4.jpeg" alt="Bandru Photo 4">
+          <img src="images/photo6.jpeg" alt="Bandru Photo 6">
+          <img src="images/photo8.jpeg" alt="Bandru Photo 8">
+          <img src="images/photo10.jpeg" alt="Bandru Photo 10">
+          <img src="images/photo12.jpeg" alt="Bandru Photo 12">
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <footer>made with memories, madness &amp; a little too much affection 🍂</footer>
+</div>
+
+<script>
+// Reveal Page and Start Autumn Leaves Animation
+function openSurprise() {
+  document.getElementById("intro").classList.add("hide");
+  document.body.style.overflowY = "auto";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  startLeaves();
+}
+
+// Block Scrolling when on Intro Screen
+document.body.style.overflowY = "hidden";
+
+// Independent Slideshows
+function startSlideshow(containerId, intervalTime) {
+  const container = document.getElementById(containerId);
+  const imgs = container.querySelectorAll("img");
+  let currentIndex = 0;
+
+  setInterval(() => {
+    const activeImg = imgs[currentIndex];
+    activeImg.classList.remove("active");
+    
+    currentIndex = (currentIndex + 1) % imgs.length;
+    
+    const nextImg = imgs[currentIndex];
+    nextImg.classList.add("active");
+  }, intervalTime);
+}
+
+// Run left and right slideshows on independent rhythms (3-4 seconds)
+startSlideshow("left-slideshow", 3400);  // Changes every 3.4 seconds
+startSlideshow("right-slideshow", 4000); // Changes every 4.0 seconds
+
+// Autumn Leaves Animation
+let leafTimer;
+function makeLeaf() {
+  const leaf = document.createElement("span");
+  leaf.className = "leaf";
+  
+  // Random sizes
+  const sizeWidth = 10 + Math.random() * 12; // 10px to 22px
+  const sizeHeight = sizeWidth * (1.5 + Math.random() * 0.5); // leaf aspect
+  leaf.style.width = sizeWidth + "px";
+  leaf.style.height = sizeHeight + "px";
+  
+  // Random starting position on screen width
+  leaf.style.left = Math.random() * 100 + "vw";
+  
+  // Random gradients matching autumn colors
+  const leafColors = [
+    "linear-gradient(135deg, #d4a24d, #8c642d)", // gold-brown
+    "linear-gradient(135deg, #b06a3b, #6b3e21)", // orange-brown
+    "linear-gradient(135deg, #c29d68, #82633e)", // light gold-brown
+    "linear-gradient(135deg, #d8894f, #945325)"  // warm copper
+  ];
+  leaf.style.background = leafColors[Math.floor(Math.random() * leafColors.length)];
+  
+  // Random animation properties passed via CSS variables
+  const drift = (Math.random() * 160 - 80) + "px"; // drift left/right
+  const rotStart = Math.random() * 360 + "deg";
+  const rotEnd = (Math.random() * 360 + 360) + "deg";
+  const scale = 0.6 + Math.random() * 0.5;
+  const duration = 6 + Math.random() * 8; // 6s to 14s
+  
+  leaf.style.setProperty("--drift", drift);
+  leaf.style.setProperty("--rot-start", rotStart);
+  leaf.style.setProperty("--rot-end", rotEnd);
+  leaf.style.setProperty("--scale", scale);
+  leaf.style.animationDuration = duration + "s";
+  leaf.style.animationDelay = Math.random() * 2 + "s";
+  
+  document.getElementById("leaves").appendChild(leaf);
+  
+  // Clean up element after animation is done
+  setTimeout(() => {
+    leaf.remove();
+  }, (duration + 2) * 1000);
+}
+
+function startLeaves() {
+  if (leafTimer) return;
+  // Initialize some leaves immediately
+  for (let i = 0; i < 12; i++) {
+    setTimeout(makeLeaf, i * 250);
+  }
+  // Keep generating leaves
+  leafTimer = setInterval(makeLeaf, 800);
+}
+
+// Background Music Toggle (Graceful local checks)
+let audio = null;
+function toggleMusic() {
+  const btn = document.getElementById("musicBtn");
+  if (!audio) {
+    audio = new Audio("music.mp3");
+    audio.loop = true;
+  }
+  
+  if (audio.paused) {
+    audio.play().then(() => {
+      btn.textContent = "⏸ Pause Music";
+      btn.classList.add("playing");
+    }).catch(err => {
+      console.log("Audio file 'music.mp3' not found in project root or playback was blocked:", err);
+      btn.textContent = "♪ Music (add music.mp3)";
+      setTimeout(() => { btn.textContent = "♪ Music"; }, 3000);
+    });
+  } else {
+    audio.pause();
+    btn.textContent = "▶ Play Music";
+    btn.classList.remove("playing");
+  }
+}
+</script>
+</body>
+</html>
